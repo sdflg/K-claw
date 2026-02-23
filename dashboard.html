@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw 대시보드 - 내 봇 관리</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .form-input { @apply w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500; }
+        .form-label { @apply block text-sm font-medium text-gray-700 mb-1; }
+        .card { @apply bg-white p-6 md:p-8 rounded-xl shadow-md; }
+        /* Custom Toggle */
+        .toggle-checkbox:checked + .toggle-label { @apply bg-blue-600; }
+        .toggle-checkbox:checked + .toggle-label::after { @apply transform translate-x-full; }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-blue-900 text-white flex flex-col fixed h-full md:relative md:translate-x-0 transform -translate-x-full transition-transform duration-200 ease-in-out z-30" id="sidebar">
+            <div class="px-6 py-4 border-b border-blue-800">
+                <a href="#" class="text-2xl font-bold">OpenClaw</a>
+            </div>
+            <nav class="flex-grow pt-4">
+                <a href="#" class="flex items-center px-6 py-3 text-blue-200 hover:bg-blue-800">
+                    <i class="fas fa-home w-6"></i><span>대시보드 홈</span>
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 bg-blue-800 font-semibold">
+                    <i class="fas fa-robot w-6"></i><span>내 봇 관리</span>
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 text-blue-200 hover:bg-blue-800">
+                    <i class="fas fa-credit-card w-6"></i><span>요금제 및 결제</span>
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 text-blue-200 hover:bg-blue-800">
+                    <i class="fas fa-cog w-6"></i><span>설정</span>
+                </a>
+            </nav>
+            <div class="p-6 border-t border-blue-800">
+                <a href="#" class="flex items-center text-blue-200 hover:bg-blue-800 px-6 py-3">
+                    <i class="fas fa-sign-out-alt w-6"></i><span>로그아웃</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white shadow-sm md:hidden">
+                 <div class="flex justify-between items-center p-4">
+                    <button id="sidebar-toggle" class="text-gray-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <span class="text-xl font-bold text-blue-800">OpenClaw</span>
+                    <div class="w-8"></div>
+                </div>
+            </header>
+            
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-4 md:p-8">
+                <div class="container mx-auto">
+                    <!-- Content Header -->
+                    <div class="flex justify-between items-center mb-6">
+                        <h1 class="text-2xl md:text-3xl font-bold text-gray-800">내 카카오톡 AI 비서 관리</h1>
+                        <div class="flex items-center space-x-4">
+                            <span id="bot-status-badge" class="px-3 py-1 text-sm font-semibold text-white bg-green-500 rounded-full">운영 중</span>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="bot-toggle" class="toggle-checkbox absolute block w-12 h-6 rounded-full appearance-none cursor-pointer" checked/>
+                                <label for="bot-toggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer w-12 relative after:content-[''] after:absolute after:w-4 after:h-4 after:bg-white after:rounded-full after:top-1 after:left-1 after:transition-transform"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cards Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- AI 두뇌 설정 Card -->
+                        <div class="card">
+                            <h2 class="text-xl font-bold mb-4">AI 두뇌 설정</h2>
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="ai-model" class="form-label">AI 모델 선택</label>
+                                    <select id="ai-model" class="form-input">
+                                        <option>GPT-4o</option>
+                                        <option>Claude 3.5 Sonnet</option>
+                                        <option>Gemini 1.5 Pro</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="ai-prompt" class="form-label">AI 페르소나 (성격) 설정</label>
+                                    <textarea id="ai-prompt" rows="5" class="form-input" placeholder="예: 너는 친절하고 상냥한 20대 여성 쇼핑몰 CS 담당자야. 고객의 질문에 항상 이모티콘을 섞어서 다정하게 답변해줘."></textarea>
+                                </div>
+                                <div class="text-right">
+                                    <button class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 font-semibold">저장하기</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 카카오톡 연동 설정 Card -->
+                        <div class="card">
+                            <h2 class="text-xl font-bold mb-4">카카오톡 연동 설정</h2>
+                             <div class="space-y-4">
+                                <div>
+                                    <label for="channel-name" class="form-label">카카오톡 채널 이름</label>
+                                    <input type="text" id="channel-name" class="form-input" placeholder="예: OpenClaw 챗봇">
+                                </div>
+                                <div>
+                                    <label for="api-key" class="form-label">카카오 i 오픈빌더 API 키</label>
+                                    <input type="password" id="api-key" class="form-input" placeholder="••••••••••••••••••••">
+                                </div>
+                                <div class="text-right">
+                                    <button class="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 font-semibold">연동 테스트 및 저장</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button id="open-modal-button" class="bg-gray-700 text-white px-6 py-2 rounded-md hover:bg-gray-800">로그인 모달 열기 (테스트용)</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 shadow-2xl w-full max-w-sm m-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">로그인</h2>
+                <button id="close-modal-button" class="text-gray-400 hover:text-gray-600">&times;</button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label for="email" class="form-label">이메일</label>
+                    <input type="email" id="email" class="form-input" placeholder="email@example.com">
+                </div>
+                <div>
+                    <label for="password" class="form-label">비밀번호</label>
+                    <input type="password" id="password" class="form-input" placeholder="••••••••">
+                </div>
+                <button class="w-full bg-blue-600 text-white py-3 rounded-md font-semibold hover:bg-blue-700">로그인</button>
+                <div class="relative flex py-3 items-center">
+                    <div class="flex-grow border-t border-gray-300"></div>
+                    <span class="flex-shrink mx-4 text-gray-400 text-sm">또는</span>
+                    <div class="flex-grow border-t border-gray-300"></div>
+                </div>
+                <button class="w-full bg-yellow-400 text-gray-800 py-3 rounded-md font-semibold hover:bg-yellow-500 flex items-center justify-center">
+                    <i class="fas fa-comment mr-2"></i>
+                    카카오로 시작하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal script
+        const openModalButton = document.getElementById('open-modal-button');
+        const closeModalButton = document.getElementById('close-modal-button');
+        const loginModal = document.getElementById('login-modal');
+
+        openModalButton.addEventListener('click', () => loginModal.classList.remove('hidden'));
+        closeModalButton.addEventListener('click', () => loginModal.classList.add('hidden'));
+        window.addEventListener('click', (event) => {
+            if (event.target === loginModal) {
+                loginModal.classList.add('hidden');
+            }
+        });
+
+        // Bot toggle script
+        const botToggle = document.getElementById('bot-toggle');
+        const botStatusBadge = document.getElementById('bot-status-badge');
+        botToggle.addEventListener('change', () => {
+            if (botToggle.checked) {
+                botStatusBadge.textContent = '운영 중';
+                botStatusBadge.classList.remove('bg-red-500');
+                botStatusBadge.classList.add('bg-green-500');
+            } else {
+                botStatusBadge.textContent = '정지됨';
+                botStatusBadge.classList.remove('bg-green-500');
+                botStatusBadge.classList.add('bg-red-500');
+            }
+        });
+
+        // Mobile sidebar toggle
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebar = document.getElementById('sidebar');
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+    </script>
+</body>
+</html>
